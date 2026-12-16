@@ -23,7 +23,6 @@ client_scripts {
     'client/environment.lua',
     'client/surface.lua',
     'client/blip-state.lua',
-    'client/blip-capture.lua',
     'client/map.lua',
     'client/keys.lua',
     'client/frontend.lua',
@@ -41,7 +40,6 @@ server_scripts {
 
 files {
     'scaleform/f5_frontend_bridge_v2.gfx',
-    'scaleform/f5_blip_styles_v1.gfx',
     'html/index.html',
     'html/styles.css',
     'html/app.js',

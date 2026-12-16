@@ -99,7 +99,7 @@ function PauseMap.refresh()
     PauseMap.refreshing, PauseMap.lastRefreshAt = true, GetGameTimer()
     local namesRevision = PauseBlips.revision
     local places, seen = {}, {}
-    local origin = Config.MapMode == 'native' and GetEntityCoords(PlayerPedId())
+    local origin = GetEntityCoords(PlayerPedId())
     local work = 0
     for sprite = 1, maxSprite do
         if sprite ~= 8 then
@@ -114,8 +114,8 @@ function PauseMap.refresh()
                     local actualSprite = GetBlipSprite(blip)
                     local coords = GetBlipInfoIdCoord(blip)
                     local style = PauseBlips.describe(blip)
-                    places[#places + 1] = { id = 'blip:' .. blip, blip = blip, name = style.name, category = style.name, sprite = actualSprite, colour = style.colour, alpha = style.alpha, scaleX = style.scaleX, scaleY = style.scaleY, coords = { x = coords.x, y = coords.y, z = coords.z } }
-                    if origin then places[#places].distance = math.floor(math.sqrt((coords.x - origin.x) ^ 2 + (coords.y - origin.y) ^ 2) + .5) end
+                    places[#places + 1] = { id = 'blip:' .. blip, blip = blip, name = style.name, category = style.name, sprite = actualSprite, colour = style.colour, alpha = style.alpha, coords = { x = coords.x, y = coords.y, z = coords.z } }
+                    places[#places].distance = math.floor(math.sqrt((coords.x - origin.x) ^ 2 + (coords.y - origin.y) ^ 2) + .5)
                     seen[blip] = true
                 end
                 work = work + 1
@@ -129,7 +129,7 @@ function PauseMap.refresh()
     local changed = #places ~= #PauseMap.places
     for index, place in ipairs(places) do
         local previous = PauseMap.places[index]
-        if not previous or previous.id ~= place.id or previous.sprite ~= place.sprite or previous.name ~= place.name or previous.colour ~= place.colour or previous.alpha ~= place.alpha or previous.scaleX ~= place.scaleX or previous.scaleY ~= place.scaleY or previous.distance ~= place.distance then changed = true break end
+        if not previous or previous.id ~= place.id or previous.sprite ~= place.sprite or previous.name ~= place.name or previous.colour ~= place.colour or previous.alpha ~= place.alpha or previous.distance ~= place.distance then changed = true break end
     end
     PauseMap.places, byId = places, {}
     for _, place in ipairs(places) do byId[place.id] = place end
@@ -409,15 +409,13 @@ function PauseMap.draw(preferences)
     drawRoute(frame, preferences)
     local function sprite(coords, id, size, heading, key, style, point)
         local red, green, blue, alpha = 255, 255, 255, 255
-        local sizeX, sizeY = 1, 1
         if style then
             red, green, blue, alpha = style.red, style.green, style.blue, style.alpha
-            sizeX, sizeY = style.scaleX, style.scaleY
             if style.flashing and math.floor((now - style.flashAt) / style.flashInterval) % 2 ~= 0 then return end
         end
-        if alpha <= 0 or sizeX <= 0 or sizeY <= 0 then return end
+        if alpha <= 0 then return end
         if key == 'player' and preferences and not reducedMotion then alpha = math.floor(alpha * (.86 + .14 * math.cos(now * math.pi * 2 / 2200))) end
-        local padding = size * scale * math.max(sizeX, sizeY)
+        local padding = size * scale
         if not point then
             coords = PauseSurface.resolve(key, coords, project(coords, frame, padding) ~= nil, now)
             if not coords then return end
@@ -427,15 +425,14 @@ function PauseMap.draw(preferences)
         local half = size * scale / height * point.depth * frame.tangent
         local angle = math.rad(heading or 0.0)
         local cosine, sine = math.cos(angle), math.sin(angle)
-        point.radiusX = math.max(16 * scale, size * scale * (math.abs(cosine) * sizeX + math.abs(sine) * sizeY) * .5)
-        point.radiusY = math.max(16 * scale, size * scale * (math.abs(sine) * sizeX + math.abs(cosine) * sizeY) * .5)
-        local right = (frame.right * cosine - frame.up * sine) * (half * sizeX)
-        local up = (frame.right * sine + frame.up * cosine) * (half * sizeY)
+        point.radiusX = math.max(16 * scale, size * scale * (math.abs(cosine) + math.abs(sine)) * .5)
+        point.radiusY = point.radiusX
+        local right = (frame.right * cosine - frame.up * sine) * half
+        local up = (frame.right * sine + frame.up * cosine) * half
         local center = vector3(coords.x, coords.y, coords.z)
         local elevation = frame.position.z - center.z
         if elevation > 0 then
-            local extent = style and style.heading and 1.6 or 1.0
-            local depthScale = (elevation - math.min(.25, elevation * .001)) / (elevation + (math.abs(right.z) + math.abs(up.z)) * extent)
+            local depthScale = (elevation - math.min(.25, elevation * .001)) / (elevation + math.abs(right.z) + math.abs(up.z))
             center = frame.position + (center - frame.position) * depthScale
             right, up = right * depthScale, up * depthScale
         end
@@ -446,23 +443,8 @@ function PauseMap.draw(preferences)
             local progress = reducedMotion and 1 or math.min(1, (now - (selectedAt or now - 600)) / 600)
             drawFocus(coords, point, frame, accentRed, accentGreen, accentBlue, 210, 5 + 12 * (1 - progress) ^ 3)
         end
-        if style and style.heading then
-            local tip, left, rightEdge = center + up * 1.6, center + up * 1.05 - right * .3, center + up * 1.05 + right * .3
-            DrawPoly(tip.x, tip.y, tip.z, left.x, left.y, left.z, rightEdge.x, rightEdge.y, rightEdge.z, 255, 255, 255, alpha)
-            DrawPoly(tip.x, tip.y, tip.z, rightEdge.x, rightEdge.y, rightEdge.z, left.x, left.y, left.z, 255, 255, 255, alpha)
-        end
         Citizen.InvokeNative(0x29280002282F1928, topLeft.x, topLeft.y, topLeft.z, bottomLeft.x, bottomLeft.y, bottomLeft.z, topRight.x, topRight.y, topRight.z, red, green, blue, alpha, textureName, texture, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0)
         Citizen.InvokeNative(0x29280002282F1928, topRight.x, topRight.y, topRight.z, bottomLeft.x, bottomLeft.y, bottomLeft.z, bottomRight.x, bottomRight.y, bottomRight.z, red, green, blue, alpha, textureName, texture, 1.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0)
-        if style and style.number then
-            SetTextFont(0)
-            SetTextScale(0.0, .24 * scale)
-            SetTextColour(255, 255, 255, alpha)
-            SetTextCentre(true)
-            SetTextOutline()
-            BeginTextCommandDisplayText('STRING')
-            AddTextComponentInteger(style.number)
-            EndTextCommandDisplayText(point.x, point.y - 7 * scale / height)
-        end
         return point, coords
     end
     for _, place in ipairs(PauseMap.places) do
@@ -470,12 +452,11 @@ function PauseMap.draw(preferences)
         if not PauseMap.hidden[place.category] then live, alpha = liveBlip(place.blip, player) end
         if live then
             local coords = GetBlipInfoIdCoord(place.blip)
-            local captured = PauseBlipCapture and PauseBlipCapture.get(place.blip, now)
-            local padding = 28 * scale * (captured and math.max(captured.scaleX, captured.scaleY) or 1)
+            local padding = 28 * scale
             coords = PauseSurface.resolve(place.id, coords, project(coords, frame, padding) ~= nil, now)
             local point = coords and project(coords, frame, padding)
             if point then
-                local style = PauseBlips.appearance(place.blip, captured or false, alpha)
+                local style = PauseBlips.appearance(place.blip, alpha)
                 local heading = style.rotation == 0 and 0 or yaw - style.rotation
                 point = sprite(coords, GetBlipSprite(place.blip), 28, heading, place.id, style, point)
                 if point then

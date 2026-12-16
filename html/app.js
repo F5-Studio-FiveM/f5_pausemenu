@@ -1132,7 +1132,7 @@ function renderPlaceRows(parent, places) {
     const row = rows.get(place.id) || element('div', 'place-row');
     const node = placeButton(place, () => choosePlace(place.id), '', row.firstElementChild);
     if (!row.firstElementChild) row.append(node);
-    if (state.mapMode === 'native' && Number.isFinite(place.distance)) {
+    if (Number.isFinite(place.distance)) {
       const distance = row.querySelector('.distance') || element('span', 'distance');
       distance.textContent = formatDistance(place.distance);
       distance.setAttribute('aria-label', `Distance from you: ${distance.textContent}`);

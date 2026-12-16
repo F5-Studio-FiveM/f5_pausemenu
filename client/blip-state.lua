@@ -109,7 +109,7 @@ AddEventHandler('onResourceStop', function(resource)
     if resource == GetCurrentResourceName() then release() end
 end)
 
-function PauseBlips.appearance(blip, captured, blipAlpha)
+function PauseBlips.appearance(blip, blipAlpha)
     local colour = GetBlipColour(blip)
     local red, green, blue, alpha
     if colour < 0 or colour > 255 then
@@ -119,15 +119,10 @@ function PauseBlips.appearance(blip, captured, blipAlpha)
     end
     local style = {
         red = red, green = green, blue = blue, alpha = math.floor((blipAlpha or GetBlipAlpha(blip)) * alpha / 255),
-        scaleX = 1.0, scaleY = 1.0, rotation = GetBlipRotation(blip),
+        rotation = GetBlipRotation(blip),
         flashing = IsBlipFlashing(blip), flashAt = 0, flashInterval = 500
     }
     style.flashing = style.flashing == true or style.flashing == 1
-    if captured == nil then captured = PauseBlipCapture and PauseBlipCapture.get(blip) end
-    if captured then
-        style.scaleX, style.scaleY = captured.scaleX, captured.scaleY
-        style.number, style.heading = captured.number, captured.heading
-    end
     return style
 end
 

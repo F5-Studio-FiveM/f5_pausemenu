@@ -409,31 +409,32 @@ dialog p{font-size:max(12px,calc(15px * var(--s)));line-height:1.7;color:var(--m
 #map[data-mode=native] .map-native-legend{display:flex}
 #map[data-mode=native]{--map-edge:max(16px,var(--edge));--map-panel-width:clamp(290px,23vw,390px)}
 #map[data-mode=native] .map-heading .back{width:48px;height:48px;min-height:48px;padding:0;flex:none;background:var(--panel)}
-#map[data-mode=native] .map-panel{top:max(100px,calc(124px * var(--s)));right:var(--map-edge);bottom:var(--map-edge);left:auto;width:var(--map-panel-width);padding:20px;background:var(--panel);box-shadow:0 12px 36px #00000026}
-#map[data-mode=native] .legend-heading{margin-bottom:16px}
-#map[data-mode=native] .legend-heading h2{font-size:24px;margin:0}
-#map[data-mode=native] #place-count{min-width:30px;padding:5px 8px;background:var(--button);border-radius:var(--control-radius);font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
-#map[data-mode=native] .search{min-height:44px;margin-bottom:12px;padding:10px 12px}
-#map[data-mode=native] .search input{min-width:0;font-size:13px}
-#map[data-mode=native] .search svg{width:18px;height:18px;flex:none}
-#map[data-mode=native] .place-list{min-height:0;padding:0 4px 0 0;scrollbar-gutter:stable}
-#map[data-mode=native] .legend-group{margin-bottom:14px}
-#map[data-mode=native] .legend-group summary{min-height:40px;gap:10px;font-size:12px;font-weight:650;border-radius:var(--control-radius);padding-left:8px}
-#map[data-mode=native] .legend-group summary::before{content:'';width:7px;height:7px;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;rotate:45deg;margin-right:4px}
-#map[data-mode=native] .legend-group:not([open]) summary::before{rotate:-45deg}
-#map[data-mode=native] .legend-group summary>span:first-of-type{min-width:0;overflow-wrap:anywhere}
-#map[data-mode=native] .legend-group .count{font-variant-numeric:tabular-nums;font-weight:500}
-#map[data-mode=native] .legend-group .visibility{width:36px;height:36px;padding:9px;flex:none;border-radius:var(--control-radius)}
-#map[data-mode=native] .legend-group .visibility svg{width:18px;height:18px;padding:2px;border-radius:4px}
-#map[data-mode=native] .place-row{min-height:44px;border:0;padding:0;margin:2px 0;font-size:13px}
-#map[data-mode=native] .place-row>button:first-child{min-height:44px;padding:10px 12px;gap:12px;border-radius:var(--control-radius);line-height:1.5}
-#map[data-mode=native] .place-row>button[aria-pressed=true],#map[data-mode=native] .place-row>button:focus-visible{background:#edf5ef;color:#213a30}
-#map[data-mode=native] .place-row .blip-icon{width:22px;height:22px;flex:none;object-fit:contain}
-#map[data-mode=native] .place-row .distance{flex:none;padding-right:12px;font-size:12px;font-variant-numeric:tabular-nums}
-#map[data-mode=native] .legend-you{padding-bottom:12px;border-bottom:1px solid var(--line)}
-#map[data-mode=native] .legend-player{background:transparent;gap:12px;padding:8px 12px}
-#map[data-mode=native] .legend-player>span:not(.legend-player-label){min-width:0;overflow-wrap:anywhere}
-#map[data-mode=native] .legend-player svg{width:22px;height:22px;flex:none;color:var(--accent-text)}
+#map[data-mode=native] .map-panel{top:max(100px,calc(124px * var(--s)));right:var(--map-edge);bottom:var(--map-edge);left:auto;width:var(--map-panel-width)}
+#map .map-panel{padding:20px;background:var(--panel);box-shadow:0 12px 36px #00000026}
+#map .legend-heading{margin-bottom:16px}
+#map .legend-heading h2{font-size:24px;margin:0}
+#map #place-count{min-width:30px;padding:5px 8px;background:var(--button);border-radius:var(--control-radius);font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+#map .search{min-height:44px;margin-bottom:12px;padding:10px 12px}
+#map .search input{min-width:0;font-size:13px}
+#map .search svg{width:18px;height:18px;flex:none}
+#map .place-list{min-height:0;padding:0 4px 0 0;scrollbar-gutter:stable}
+#map .legend-group{margin-bottom:14px}
+#map .legend-group summary{min-height:40px;gap:10px;font-size:12px;font-weight:650;border-radius:var(--control-radius);padding-left:8px}
+#map .legend-group summary::before{content:'';width:7px;height:7px;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;rotate:45deg;margin-right:4px}
+#map .legend-group:not([open]) summary::before{rotate:-45deg}
+#map .legend-group summary>span:first-of-type{min-width:0;overflow-wrap:anywhere}
+#map .legend-group .count{font-variant-numeric:tabular-nums;font-weight:500}
+#map .legend-group .visibility{width:36px;height:36px;padding:9px;flex:none;border-radius:var(--control-radius)}
+#map .legend-group .visibility svg{width:18px;height:18px;padding:2px;border-radius:4px}
+#map .place-row{min-height:44px;border:0;padding:0;margin:2px 0;font-size:13px}
+#map .place-row>button:first-child{min-height:44px;padding:10px 12px;gap:12px;border-radius:var(--control-radius);line-height:1.5}
+#map .place-row>button[aria-pressed=true],#map .place-row>button:focus-visible{background:#edf5ef;color:#213a30}
+#map .place-row .blip-icon{width:22px;height:22px;flex:none;object-fit:contain}
+#map .place-row .distance{flex:none;padding-right:12px;font-size:12px;font-variant-numeric:tabular-nums}
+#map .legend-you{padding-bottom:12px;border-bottom:1px solid var(--line)}
+#map .legend-player{background:transparent;gap:12px;padding:8px 12px}
+#map .legend-player>span:not(.legend-player-label){min-width:0;overflow-wrap:anywhere}
+#map .legend-player svg{width:22px;height:22px;flex:none;color:var(--accent-text)}
 #map[data-mode=native] .map-place-help{display:flex;flex-direction:column;gap:8px;flex:none;padding-top:14px;margin-top:12px;border-top:1px solid var(--line);font-size:11px;line-height:1.6;color:var(--muted)}
 #map[data-mode=native] .map-dock{position:absolute;left:var(--map-edge);bottom:var(--map-edge);display:flex;flex-direction:column;width:max-content;max-width:calc(100% - var(--map-panel-width) - var(--map-edge) * 3);padding:16px 18px;gap:12px;background:var(--panel);border-radius:var(--radius)}
 #map[data-mode=native] .map-status{position:static;display:flex;flex-wrap:wrap;gap:8px 20px;max-width:none;font-size:12px;line-height:1.5}

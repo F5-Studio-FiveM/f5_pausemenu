@@ -60,7 +60,6 @@ local function close(keepOtherNuiHidden)
     PauseEnvironment.close()
     PauseMap.releaseRoute()
     PauseMap.resetInteraction()
-    PauseBlipCapture.stop()
     SendNUIMessage({ type = 'close', keepOtherNuiHidden = keepOtherNuiHidden == true })
     PauseCamera.close()
     if focusOwned then
@@ -85,7 +84,6 @@ local function open()
         if data.settings then preferences, panel = data.settings.preferences, data.settings.panel end
         applyBlur()
         opened, page = true, 'home'
-        PauseBlipCapture.rememberRadar()
         PauseCamera.open(preferences.reducedMotion)
         blur(blurEnabled)
         SetNuiFocus(true, true)
@@ -176,7 +174,6 @@ nui('page', function(data)
         PauseEnvironment.close()
         PauseMap.releaseRoute()
         PauseMap.resetInteraction()
-        PauseBlipCapture.stop()
         if nativeMap() then
             PauseMap.nativeVisibility(false)
             PauseFrontend.close()
@@ -327,7 +324,7 @@ CreateThread(function()
         if opened then
             DisableAllControlActions(0)
             if PauseFrontend.mode then PauseFrontend.frame()
-            elseif not PauseBlipCapture.frame(page == 'map' and PauseCamera.map) then HideHudAndRadarThisFrame() end
+            else HideHudAndRadarThisFrame() end
             PauseCamera.update()
             if page == 'map' and PauseCamera.map then
                 PauseEnvironment.frame()
