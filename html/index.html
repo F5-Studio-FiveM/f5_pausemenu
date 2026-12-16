@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: nui:; font-src 'self'; connect-src https:; object-src 'none'; base-uri 'none'">
+  <title>Pause Menu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" hidden>
+    <section id="home" class="screen home-screen" aria-label="Pause menu">
+      <header class="brand"><div id="logo" hidden></div><div class="brand-copy"><h1 id="brand-name"></h1></div></header>
+      <div class="home-heading"><h2>Paused<span class="pause-symbol" data-icon="pause" aria-hidden="true"></span></h2><p>Your city can wait.</p></div>
+      <div class="home-actions"><nav id="home-nav" class="home-nav" aria-label="Main menu"></nav><nav id="home-secondary" class="home-secondary" aria-label="Server links"></nav></div>
+      <div class="session-info"><span id="game-clock"></span><span id="session-id"></span></div>
+      <aside class="player-info" aria-label="Character" hidden><div class="player-identity"><strong id="player-name"></strong><span id="player-job"></span></div><dl class="player-money"><div><dt><span data-icon="bank"></span>Bank</dt><dd id="player-bank"></dd></div><div><dt><span data-icon="cash"></span>Cash</dt><dd id="player-cash"></dd></div></dl></aside>
+      <div class="home-note"><span data-server-name></span></div>
+      <div class="key-legend home-legend"><kbd>↑</kbd><kbd>↓</kbd><span>Navigate</span><kbd>Enter</kbd><span>Select</span><kbd>ESC</kbd><span>Resume</span></div>
+    </section>
+    <section id="map" class="screen map-screen" aria-label="Map" hidden>
+      <div id="map-surface" tabindex="0" aria-label="World map. Drag to move, right drag to rotate, scroll to zoom. Click a place or the ground to set a waypoint." role="application"></div>
+      <div id="postal-markers" aria-hidden="true"></div>
+      <header class="map-heading"><button class="back" data-back aria-label="Back"><span data-icon="back"></span></button><div><span data-server-name></span><h1>Map</h1></div></header>
+      <aside class="map-panel" aria-label="Locations"><div class="legend-heading"><h2>Locations</h2><span id="place-count"></span></div><label class="search"><span data-icon="search"></span><input id="map-search" placeholder="Search locations or postal" autocomplete="off" aria-label="Search places or postal"></label><div id="places" class="place-list" aria-live="polite"></div><div id="map-place-help" class="map-place-help"><span>Click to locate · Double-click to toggle</span><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> Toggle waypoint</span></div></aside>
+      <div class="map-dock">
+        <div class="map-status"><span><span data-icon="map"></span>Legend <strong id="map-legend-total">0</strong></span><span class="waypoint-badge"><span data-icon="pin"></span><span id="map-waypoint-state" role="status">No waypoint</span></span></div>
+        <div id="route-summary" class="route-summary" hidden><div><strong id="route-destination">Waypoint</strong><small id="route-status" role="status" aria-live="polite"></small></div><button id="clear-waypoint" aria-label="Clear waypoint" title="Clear waypoint" hidden><span data-icon="close"></span></button></div>
+        <div class="key-legend top-legend map-native-legend"><span><kbd>ESC</kbd> Back</span><span><kbd>LMB</kbd> Drag map</span><span><kbd>Scroll</kbd> Zoom</span><span><kbd>RMB</kbd> Waypoint</span></div>
+      </div>
+      <div id="map-tooltip" class="map-tooltip" hidden><strong id="map-tooltip-name"></strong><small>Click to set waypoint</small></div>
+      <div id="map-action" class="map-action" role="status" hidden></div>
+      <div class="key-legend top-legend map-3d-legend"><kbd>ESC</kbd><span>Close</span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span><kbd>RMB</kbd><kbd>Q</kbd><kbd>E</kbd><span>Rotate</span><kbd>+</kbd><kbd>−</kbd><span>Zoom</span><kbd>SPACE</kbd><span>Find me</span></div>
+      <div class="map-location"><small id="map-area"></small><strong id="map-city"></strong><div><span id="map-street"></span><span id="map-postal"></span></div></div>
+      <div class="map-controls"><button data-map="north" aria-label="Point north" title="Point north"><span id="north-arrow" data-icon="compass"></span></button><button data-map="in" aria-label="Zoom in" title="Zoom in"><span data-icon="plus"></span></button><button data-map="out" aria-label="Zoom out" title="Zoom out"><span data-icon="minus"></span></button><button data-map="center" aria-label="Find me" title="Find me"><span data-icon="target"></span></button></div>
+    </section>
+    <section id="settings" class="screen opaque-screen" aria-label="Settings" hidden>
+      <header class="page-heading"><button class="back" data-back><span data-icon="back"></span>Back</button><h1>Settings</h1><p>Controls, sound &amp; your interface.</p></header>
+      <span class="page-brand" data-server-name></span>
+      <div class="key-legend top-legend"><kbd>ESC</kbd><span>Back</span><kbd>↑</kbd><kbd>↓</kbd><span>Move</span><kbd>←</kbd><kbd>→</kbd><span>Change</span><kbd>Q</kbd><kbd>E</kbd><span>Tabs</span></div>
+      <nav id="settings-nav" class="section-nav" aria-label="Settings categories"></nav>
+      <header class="content-heading"><h2 id="settings-title"></h2><p id="settings-description"></p></header>
+      <div class="settings-workspace">
+        <div id="settings-content" class="settings-content"></div>
+        <footer id="settings-footer" hidden>
+          <div id="vram" class="vram">
+            <div class="vram-heading"><strong>VRAM</strong><span id="vram-capacity"></span><output id="vram-percent"></output></div>
+            <div id="vram-meter" class="vram-track" role="meter" aria-label="Estimated video memory usage" aria-describedby="vram-reading" aria-valuemin="0" aria-valuemax="100"><span id="vram-fill"></span></div>
+            <p id="vram-reading"></p>
+          </div>
+          <div class="settings-save">
+            <p id="settings-save-status" role="status" aria-live="polite"></p>
+            <button id="settings-apply" type="button"><span data-icon="check"></span><span id="settings-apply-label">Apply changes</span></button>
+          </div>
+        </footer>
+      </div>
+      <aside class="setting-detail" aria-label="Selected setting"><div class="detail-visual" id="detail-icon"></div><div class="detail-copy"><h2 id="detail-title"></h2><small id="detail-category"></small><p id="detail-value"></p><div id="detail-options"></div><p id="detail-hint"></p></div></aside>
+    </section>
+    <section id="guide" class="screen opaque-screen" aria-label="Handbook" hidden>
+      <header class="page-heading"><button class="back" data-back><span data-icon="back"></span>Back</button><h1>Handbook</h1><p>Server rules &amp; getting started.</p></header>
+      <span class="page-brand" data-server-name></span>
+      <div class="key-legend top-legend"><kbd>ESC</kbd><span>Back</span><kbd>Q</kbd><kbd>E</kbd><span>Sections</span></div>
+      <nav id="guide-nav" class="section-nav" aria-label="Handbook sections"></nav>
+      <div id="guide-content" class="guide-content"></div>
+      <div id="guide-footer" class="guide-footer status-bar" hidden><span data-icon="info"></span><span>Editing the handbook. Changes go live for everyone when you publish.</span><button id="restore-guide">Restore defaults</button><button id="discard-guide">Discard</button><button id="save-guide" class="accent-button"><span data-icon="check"></span>Publish</button></div>
+    </section>
+  </main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-copy"><h2 id="dialog-title"></h2><p id="dialog-copy"></p><div class="dialog-actions"><button id="dialog-no">No</button><button id="dialog-yes" class="accent-button">Yes</button></div></dialog>
+  <div id="preview-label" hidden>Layout preview · live world and game actions require FiveM</div>
+  <script src="vendor/anime.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
