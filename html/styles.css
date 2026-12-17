@@ -450,7 +450,7 @@ dialog p{font-size:max(12px,calc(15px * var(--s)));line-height:1.7;color:var(--m
 #map[data-mode=native] .map-native-legend{position:static;display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;white-space:normal;font-size:11px;line-height:1.5}
 #map[data-mode=native] .map-native-legend>span{display:inline-flex;align-items:center;gap:6px;margin:0;white-space:nowrap}
 #map[data-mode=native] .map-native-legend kbd,#map[data-mode=native] .map-place-help kbd{min-width:24px;padding:3px 5px;font-size:11px;border-radius:5px}
-@media(max-width:760px){#map[data-mode=native] .map-panel{top:35%;left:var(--map-edge);width:auto;bottom:195px;padding:16px}#map[data-mode=native] .map-dock{right:var(--map-edge);width:auto;max-width:none;padding:14px 16px;gap:10px}#map[data-mode=native] .map-native-legend{gap:8px 14px}#map[data-mode=native] .legend-heading h2{font-size:20px}#map[data-mode=native] .map-place-help{gap:4px;margin-top:8px;padding-top:8px}}
+@media(max-width:760px){#map .map-panel{padding:16px}#map[data-mode=native] .map-panel{top:35%;left:var(--map-edge);width:auto;bottom:195px}#map[data-mode=native] .map-dock{right:var(--map-edge);width:auto;max-width:none;padding:14px 16px;gap:10px}#map[data-mode=native] .map-native-legend{gap:8px 14px}#map .legend-heading h2{font-size:20px}#map[data-mode=native] .map-place-help{gap:4px;margin-top:8px;padding-top:8px}}
 @media(max-height:650px) and (max-width:760px){#map[data-mode=native] .map-panel{top:90px}#map[data-mode=native] .map-place-help>span:last-child{display:none}}
 #map[data-mode=native] .map-3d-legend,#map[data-mode=native] .map-location,#map[data-mode=native] .map-controls,#map[data-mode=native] #postal-markers{display:none}
 #detail-options{display:flex;gap:calc(6px * var(--s));flex-wrap:wrap}
